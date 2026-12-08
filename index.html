@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Seguridad en Acción · Taller de Ajuste y Tornería</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e9ec;--card:#fff;--ink:#1b2630;--mut:#5d6b78;--line:#c9d0d6;--ac:#f2a900;--acink:#1b2630;--ok:#2e7d4f;--mid:#c98200;--bad:#c8321e;--blue:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141b21;--card:#1f2830;--ink:#eef1f3;--mut:#9aa8b4;--line:#34424d;--ok:#5fc08a;--mid:#f0b43c;--bad:#ff7f6b;--blue:#7fb2ee}}
+:root[data-theme=dark]{--bg:#141b21;--card:#1f2830;--ink:#eef1f3;--mut:#9aa8b4;--line:#34424d;--ok:#5fc08a;--mid:#f0b43c;--bad:#ff7f6b;--blue:#7fb2ee}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed",system-ui,sans-serif;margin:0;line-height:1.15}
+header{background:var(--ac);color:#1b2630;border-bottom:6px solid #1b2630;background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(27,38,48,.12) 14px 28px)}
+header div{max-width:860px;margin:auto;padding:14px 16px}header h1{font-size:28px;font-weight:800}header p{margin:2px 0 0;font-size:14px;font-weight:500}
+nav{max-width:860px;margin:auto;display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto}
+nav button{font:700 15px "Barlow Semi Condensed";padding:9px 14px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button[aria-current=true]{background:var(--card);color:var(--ink);border-color:var(--ink)}
+main{max-width:860px;margin:auto;padding:0 12px 40px}.pg{background:var(--card);border:2px solid var(--ink);border-radius:0 8px 8px 8px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.mod{border:2px solid var(--line);border-radius:8px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.mod h3{font-size:20px}.mod p{margin:0;color:var(--mut);font-size:14px;flex:1}
+button.b{font:700 16px "Barlow Semi Condensed";background:var(--ac);color:#1b2630;border:2px solid #1b2630;border-radius:6px;padding:9px 16px;cursor:pointer}
+button.g{background:transparent;color:var(--ink)}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar{height:20px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.bar i.mid{background:var(--mid)}.bar i.bad{background:var(--bad)}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.row b{text-align:right}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.opt.sel{border-color:var(--blue)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.fb{margin:10px 0;padding:10px 12px;border-left:6px solid var(--blue);background:var(--bg);border-radius:4px}
+.code{font:800 26px "Barlow Semi Condensed";letter-spacing:2px;border:2px dashed var(--ink);padding:4px 12px;border-radius:6px;display:inline-block}
+textarea,select{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}textarea{min-height:90px}
+.mut{color:var(--mut);font-size:14px}.hid{display:none}.tag{display:inline-block;font:700 13px "Barlow Semi Condensed";padding:2px 8px;border-radius:4px;border:2px solid currentColor}
+.eth{border:2px solid var(--blue);border-radius:8px;padding:12px;margin-top:16px;font-size:14px}
+.rt{border-collapse:collapse;min-width:800px;width:100%;font-size:13.5px}.rt th,.rt td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}.rt th{background:var(--ac);color:#1b2630;font:700 15px "Barlow Semi Condensed"}.rt td:first-child{font:700 16px "Barlow Semi Condensed";background:var(--bg);min-width:110px}
+.sc{overflow-x:auto;margin-top:12px;border:2px solid var(--line);border-radius:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ch label{border:2px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--card)}.ch label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}.ch input{margin-right:6px;accent-color:var(--blue)}
+input[type=text]{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div><h1>Seguridad en Acción</h1><p>Taller de Ajuste y Tornería · 2.º A y B · Proyecto: pala y atizador · E.T. N.º 34 Arístides Bratti</p></div></header>
+<nav id="nav"></nav><main><div class="pg" id="v"></div></main>
+<script>
+const E=["Antiparras","Guantes de cuero","Guantes de nitrilo","Protección auditiva","Máscara de soldar","Delantal de descarne","Mascarilla","Pelo recogido y ropa ajustada"];
+const M=[
+{id:"epp",t:"Equipos de protección personal",d:"Qué protege cada EPP y quién lo provee.",q:[
+["¿Qué equipo protege de golpes por caída de objetos e impactos?",["Protector para la cabeza","Protector auditivo","Protector del cuerpo"],0,"Los protectores para la cabeza (casco) protegen de golpes por caídas de objetos e impactos."],
+["Hay peligro de partículas, virutas o luz intensa. ¿Qué usás?",["Protectores de cara y ojos","Protectores contra caídas","Protectores de extremidades"],0,"Cara y ojos: partículas, virutas, radiaciones de calor y luz intensa."],
+["El ambiente tiene humos, gases y polvo. ¿Qué protección corresponde?",["Auditiva","De vías respiratorias","Del cuerpo"],1,"Las vías respiratorias se protegen de humos, gases y polvo."],
+["Marcá las funciones de los protectores de extremidades (guantes, calzado).",["Cortes y calor","Golpes y aplastamientos","Ruido","Humos"],[0,1],"Preservan contra cortes, electricidad, calor, golpes, aplastamientos y deslizamientos."],
+["¿Quién debe proveer los EPP?",["La empresa, gratis e individual","El trabajador, con su dinero","Se comparten entre todos"],0,"La empresa los entrega en forma gratuita e individual; el trabajador los conserva y usa bien."],
+["Además de seguros, los EPP deben estar…",["Certificados y ser cómodos","Ser descartables","Ser iguales para toda tarea"],0,"Están certificados por organismos pertinentes y deben ser cómodos."]]},
+{id:"norma",t:"Conceptos y normativa",d:"Seguridad industrial, higiene y leyes.",q:[
+["La Seguridad Industrial busca…",["Reducir, controlar y eliminar accidentes de trabajo","Evaluar el ambiente que enferma","Fabricar EPP"],0,"Seguridad: accidentes. Higiene: factores del ambiente que causan enfermedades."],
+["La Higiene Industrial…",["Reconoce, evalúa y controla factores del ambiente que enferman","Elimina accidentes con máquinas","Paga indemnizaciones"],0,"Se ocupa de agentes que pueden causar enfermedades o deteriorar la salud."],
+["La ley 19.587 es la ley de…",["Higiene y Seguridad en el Trabajo","Riesgos del Trabajo","Educación Técnica"],0,"Ley 19.587: Higiene y Seguridad en el Trabajo."],
+["La ley 24.557 es la ley de…",["Riesgos del Trabajo","Higiene y Seguridad en el Trabajo","Contrato de Trabajo"],0,"Ley 24.557: Riesgos del Trabajo."],
+["Tareas del departamento de Seguridad e Higiene (artículo de construcción):",["Instrucción del personal","Inspección de puestos","Señalización de riesgos","Fabricar máquinas"],[0,1,2],"Entre sus tareas: instrucción, coordinación, inspección, prevención de incendios, señalización y revisión de equipos."]]},
+{id:"cinco",t:"Las cinco “S”",d:"Orden y disciplina en tu puesto de trabajo.",q:[
+["Seiri (selección) es…",["Tener en el puesto sólo lo necesario","Ubicar cada objeto con lógica","Cumplir las normas"],0,"Selección: sólo lo necesario en el puesto."],
+["Seiton (orden) es…",["Mantenerlo ordenado, cada objeto según una lógica","Mantenerlo limpio","Usar protecciones"],0,"Orden: un lugar para cada cosa."],
+["Seisso (limpieza) es…",["Conservarlo limpio, ensuciándolo lo menos posible","Dejar todo ordenado","Respetar reglas"],0,"Limpieza: lo mejor es ensuciar lo menos posible."],
+["Sekesu (funcionalidad) es…",["Mantener el puesto en condiciones operativas","Tirar lo que no sirve","Limpiar al final"],0,"Funcionalidad: puesto y herramientas listos para trabajar."],
+["Shitsuke (disciplina) incluye…",["Cumplir las normas y usar las protecciones necesarias","Ordenar sólo los viernes","Elegir qué reglas seguir"],0,"Disciplina: cumplir todo lo anterior y usar protecciones según las normas."]]},
+{id:"senal",t:"Señalización",d:"Forma y color de las señales de seguridad.",q:[
+["Círculo con banda roja cruzada: señal de…",["Prohibición","Obligación","Información"],0,"Rojo: prohíbe acciones que pueden provocar peligro."],
+["Círculo azul junto a la amoladora: señal de…",["Obligación","Prohibición","Advertencia"],0,"Azul: obliga a conservar una conducta precisa (ej. usar antiparras)."],
+["Triángulo amarillo en el sector de soldadura: señal de…",["Advertencia de riesgo","Obligación","Información"],0,"Amarillo: atención, indica riesgo o peligro."],
+["Un cuadrado azul o verde suministra…",["Información","Prohibición","Advertencia"],0,"Información: cuadrado azul o verde."],
+["Un operario que desconoce las señales corre el riesgo de…",["No percibir peligros y sufrir accidentes","Ninguno","Sólo una multa"],0,"Las señales alertan de posibles riesgos: reconocerlas es fundamental."],
+["Una señal visual se caracteriza por…",["Un símbolo","Una forma geométrica","Contraste de colores","Un olor"],[0,1,2],"Símbolo, forma geométrica y contrastes de color determinados."]]},
+{id:"entorno",t:"Entorno de trabajo",d:"Agentes físicos, químicos y biológicos.",q:[
+["El exceso de calor puede producir…",["Somnolencia","Más destreza","Mejor decisión"],0,"Afecta tareas que requieren decisiones críticas."],
+["Las bajas temperaturas…",["Disminuyen la destreza manual","Mejoran la calidad","No influyen"],0,"Aumentan la probabilidad de incidentes."],
+["Humo, polvo y vapores son agentes…",["Químicos","Físicos","Biológicos"],0,"Químicos: humo, polvo, vapores, disolventes."],
+["Hongos, virus y bacterias son agentes…",["Biológicos","Físicos","Químicos"],0,"Biológicos: hongos, virus, bacterias y endoparásitos."],
+["Son agentes físicos:",["Iluminación","Temperatura","Ruido","Solventes"],[0,1,2],"Físicos: iluminación, temperatura, humedad, ruido, vibraciones, radiaciones."],
+["El ruido excesivo puede…",["Enmascarar señales auditivas y aumentar fallos","Mejorar la concentración","No afectar"],0,"También provoca fatiga e irritabilidad."]]},
+{id:"taller",t:"Desafío de taller",d:"Elegí el EPP completo para cada estación.",q:[
+["Estación 1 · Corte y doblado de chapa con tijera y morsa.",E,[0,1],"Filos vivos y rebabas: guantes de cuero; esquirlas: antiparras."],
+["Estación 2 · Corte manual de hierro con sierra y de madera con serrucho.",E,[0,1],"Antiparras por virutas y aserrín; guantes por cortes."],
+["Estación 3 · Taladro y amoladora de banco.",E,[0,3,7],"Sin guantes: partes rotativas atrapan. Antiparras, protección auditiva y pelo/mangas ajustados."],
+["Estación 4 · Soldadura eléctrica.",E,[1,4,5,6],"Radiación, chispas y humos: máscara, delantal, guantes de cuero y mascarilla."],
+["Estación 5 · Lijado y pintado.",E,[0,2,6],"Polvo y vapores: mascarilla; ojos: antiparras; solventes: guantes de nitrilo."]]}];
+const K="sa_alumno",KD="sa_docente";let S,D,view="inicio",cur=null;
+const $=s=>document.querySelector(s),pc=(a,b)=>Math.round(100*a/b),cl=p=>p>=80?"":p>=50?"mid":"bad";
+function ld(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function gen(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="TB-";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return c}
+S=ld(K,null);if(!S){S={c:gen(),g:"2.º A",m:{}};sv(K,S)}D=ld(KD,{});
+const mp=id=>{const r=S.m[id];return r?pc(r.reduce((a,b)=>a+b,0),r.length):null};
+function bar(p){return `<div class="bar" role="img" aria-label="${p}%"><i class="${cl(p)}" style="width:${p}%"></i></div>`}
+function nav(){const t=[["inicio","Inicio"],["progreso","Mi progreso"],["rubrica","Rúbrica"],["auto","Autoevaluación"],["coev","Coevaluación"],["docente","Panel docente"],["ia","IA y ética"]];
+$("#nav").innerHTML=t.map(x=>`<button aria-current="${view==x[0]}" onclick="go('${x[0]}')">${x[1]}</button>`).join("")}
+function go(x){view=x;cur=null;render()}
+function render(){nav();({inicio,progreso,rubrica,auto,coev,docente,ia,quiz})[cur?"quiz":view]();window.scrollTo(0,0)}
+function inicio(){const done=M.filter(m=>mp(m.id)>=80).length;
+$("#v").innerHTML=`<h2>Tu código anónimo: <span class="code">${S.c}</span></h2>
+<p class="mut">No pedimos tu nombre. Tu docente verá sólo este código. Elegí tu curso:</p>
+<select id="cu" style="max-width:160px" onchange="S.g=this.value;sv(K,S)"><option>2.º A</option><option>2.º B</option></select>
+<p>Estudiá el apunte de Tecnología 8 (págs. 124–131) y resolvé cada módulo. Con 80 % o más en los seis módulos quedás <b>habilitado para el taller</b>.</p>
+<p><span class="tag" style="color:var(${done==6?"--ok":"--mid"})">${done} de 6 módulos aprobados</span></p>
+<div class="grid">${M.map((m,i)=>{const p=mp(m.id);return `<div class="mod"><h3>${m.t}</h3><p>${m.d}</p>${p===null?'<span class="mut">Sin intentar</span>':bar(p)+`<span class="mut">Último intento: ${p} %</span>`}<button class="b" onclick="start(${i})">${p===null?"Empezar":"Reintentar"}</button></div>`}).join("")}</div>`;$("#cu").value=S.g}
+let Q;function start(i){Q={m:i,i:0,r:[],ans:null,sel:new Set()};cur=1;render()}
+function quiz(){const m=M[Q.m];if(Q.i>=m.q.length){S.m[m.id]=Q.r;sv(K,S);const p=mp(m.id);
+$("#v").innerHTML=`<h2>${m.t}: ${p} %</h2>${bar(p)}<p>${p>=80?"¡Módulo aprobado!":"Repasá el apunte y reintentá: aprender de los errores es parte del proceso."}</p><button class="b" onclick="go('inicio')">Volver</button> <button class="b g" onclick="go('progreso')">Ver mi progreso</button>`;return}
+const q=m.q[Q.i],mu=Array.isArray(q[2]),ok=Q.ans!==null;
+$("#v").innerHTML=`<p class="mut">${m.t} · pregunta ${Q.i+1} de ${m.q.length}</p><h2>${q[0]}</h2>${mu?'<p class="mut">Puede haber más de una respuesta correcta.</p>':""}
+${q[1].map((o,j)=>{let c="opt";const cor=mu?q[2].includes(j):q[2]==j;if(ok){if(cor)c+=" ok";else if(Q.sel.has(j))c+=" no"}else if(Q.sel.has(j))c+=" sel";
+return `<button class="${c}" ${ok?"disabled":""} aria-pressed="${Q.sel.has(j)}" onclick="pick(${j})">${o}${ok&&cor?" ✓":ok&&Q.sel.has(j)?" ✗":""}</button>`}).join("")}
+${ok?`<div class="fb"><b>${Q.ans?"Correcto.":"No es correcto."}</b> ${q[3]}</div><button class="b" onclick="nextQ()">${Q.i+1<m.q.length?"Siguiente":"Ver resultado"}</button>`:mu?`<button class="b" onclick="check()" ${Q.sel.size?"":"disabled"}>Verificar</button>`:""}`}
+function pick(j){const q=M[Q.m].q[Q.i];if(Array.isArray(q[2])){Q.sel.has(j)?Q.sel.delete(j):Q.sel.add(j);quiz()}else{Q.sel=new Set([j]);check()}}
+function check(){const q=M[Q.m].q[Q.i],a=[].concat(q[2]).sort().join(),s=[...Q.sel].sort().join();Q.ans=a==s?1:0;Q.r.push(Q.ans);quiz()}
+function nextQ(){Q.i++;Q.ans=null;Q.sel=new Set();quiz()}
+function enc(){return "SA1:"+btoa(JSON.stringify({c:S.c,g:S.g,m:S.m}))}
+function progreso(){const all=M.filter(m=>S.m[m.id]);
+$("#v").innerHTML=`<h2>Mi progreso · ${S.c}</h2>${M.map(m=>{const p=mp(m.id);return `<div class="row"><span>${m.t}</span>${bar(p||0)}<b>${p===null?"–":p+" %"}</b></div>`}).join("")}
+<h3 style="margin-top:18px">Entregar resultados al docente</h3><p class="mut">Copiá este código y pasáselo a tu docente. Contiene sólo tu código anónimo, el curso y tus aciertos.</p>
+<textarea id="ex" readonly>${all.length?enc():"Completá al menos un módulo para generar tu código de entrega."}</textarea><p><button class="b" onclick="cp()">Copiar código</button></p>
+<button class="b g" onclick="if(confirm('¿Borrar tu avance? Se genera un código nuevo.')){S={c:gen(),g:S.g,m:{}};sv(K,S);go('inicio')}">Reiniciar avance</button>`}
+function cp(){const t=$("#ex");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}}
+function parse(t){let n=0;(t.match(/SA1:[A-Za-z0-9+\/=]+/g)||[]).forEach(s=>{try{const o=JSON.parse(atob(s.slice(4)));if(/^[A-Z0-9-]{4,12}$/.test(o.c)&&["2.º A","2.º B"].includes(o.g)){const m={};M.forEach(x=>{const r=o.m&&o.m[x.id];if(Array.isArray(r)&&r.length==x.q.length)m[x.id]=r.map(v=>v?1:0)});D[o.c]={g:o.g,m};n++}}catch(e){}});sv(KD,D);return n}
+let flt="Todos";
+function docente(){const ids=Object.keys(D).filter(k=>flt=="Todos"||D[k].g==flt);
+const avg=m=>{const a=ids.filter(k=>D[k].m[m.id]).map(k=>pc(D[k].m[m.id].reduce((x,y)=>x+y,0),m.q.length));return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
+const hard=[];M.forEach(m=>m.q.forEach((q,i)=>{const a=ids.filter(k=>D[k].m[m.id]);if(a.length)hard.push([pc(a.filter(k=>!D[k].m[m.id][i]).length,a.length),m.t,q[0]])}));hard.sort((a,b)=>b[0]-a[0]);
+const ov=k=>{const v=Object.values(D[k].m);return v.length?Math.round(v.map(r=>pc(r.reduce((a,b)=>a+b,0),r.length)).reduce((a,b)=>a+b,0)/v.length):0};
+$("#v").innerHTML=`<h2>Panel docente</h2><p class="mut">Pegá los códigos de entrega de tus alumnos (uno por línea). Los datos se guardan en este dispositivo y sólo muestran códigos anónimos.</p>
+<textarea id="pa" placeholder="SA1:..."></textarea><p><button class="b" onclick="const n=parse($('#pa').value);alert(n+' códigos cargados');docente()">Cargar códigos</button> <button class="b g" onclick="demo()">Ver con datos de ejemplo</button> <button class="b g" onclick="if(confirm('¿Borrar todos los datos cargados?')){D={};sv(KD,D);docente()}">Borrar datos</button></p>
+<label>Curso: <select id="fl" style="max-width:150px" onchange="flt=this.value;docente()">${["Todos","2.º A","2.º B"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+${ids.length?`<h3 style="margin-top:16px">Promedio por módulo · ${ids.length} alumnos</h3>${M.map(m=>{const p=avg(m);return `<div class="row"><span>${m.t}</span>${bar(p||0)}<b>${p===null?"–":p+" %"}</b></div>`}).join("")}
+<h3 style="margin-top:16px">Avance por código de alumno</h3>${ids.sort().map(k=>`<div class="row"><span>${k} · ${D[k].g}</span>${bar(ov(k))}<b>${ov(k)} %</b></div>`).join("")}
+<h3 style="margin-top:16px">Contenidos a reforzar en clase</h3><ol>${hard.slice(0,5).map(h=>`<li>${h[2]} <span class="mut">(${h[1]}: ${h[0]} % de errores)</span></li>`).join("")}</ol>`:'<p class="mut">Todavía no hay datos. Cargá códigos de entrega o mirá el ejemplo.</p>'}`;$("#fl").value=flt;if(!ids.length)return}
+function demo(){D={};for(let i=0;i<14;i++){const m={};M.forEach((x,j)=>{m[x.id]=x.q.map(()=>Math.random()<.9-j*.05-(x.id=="taller"?.1:0)?1:0)});D["DEMO-"+(100+i)]={g:i%2?"2.º B":"2.º A",m}}sv(KD,D);docente()}
+const API="/api/tutor";let HC=[];
+function ia(){$("#v").innerHTML=`<h2>Profesor virtual de Seguridad e Higiene</h2>
+<p class="mut">Consultale dudas del apunte (EPP, señales, cinco “S”, entorno de trabajo). Es una IA: te responde con preguntas para que lo pienses vos.</p>
+<div class="eth" style="margin:0 0 12px"><b>Uso responsable de la IA</b><ul style="margin:6px 0 0"><li>La IA es una ayuda para aprender, no para copiar: primero intentá pensar vos.</li><li>Puede equivocarse. En seguridad, un error puede lastimar: confirmá todo con el apunte y con tu docente.</li><li>No escribas tu nombre, DNI, dirección ni datos de otras personas.</li><li>Ante la duda, no operes la máquina: preguntá antes.</li></ul></div>
+<label>Contexto: <select id="st" style="max-width:260px"><option value="">Consulta general</option>${M[5].q.map((q,i)=>`<option value="${i}">Estación ${i+1}</option>`).join("")}</select></label>
+<div id="ch" aria-live="polite" style="margin:12px 0;max-height:360px;overflow:auto"></div>
+<textarea id="tx" maxlength="600" placeholder="Ej.: En el taladro, ¿por qué no se usan guantes?"></textarea>
+<p><button class="b" id="sd" onclick="tutor()">Enviar</button> <span class="mut">Máx. 600 caracteres</span></p>
+<div class="eth"><b>Cómo cuidamos tu información</b><ul><li>No ingresás nombre, DNI ni fotos: sólo un código aleatorio.</li><li>No escribas datos personales en el chat. Tu mensaje se envía a un servicio de IA externo (Google Gemini, versión gratuita), que puede usar lo que escribas para mejorar sus productos.</li><li>La IA puede equivocarse y no ve tu taller real: <b>contrastá siempre con el apunte y con tu docente</b>. No reemplaza las normas de seguridad.</li><li>Si hubo un accidente o una lesión, avisá al docente de inmediato; no lo consultes por chat.</li><li>Usala para aprender, no para copiar respuestas.</li></ul></div>`;paint()}
+function paint(){const c=$("#ch");c.textContent="";HC.forEach(m=>{const d=document.createElement("div");d.className="fb";d.style.borderLeftColor=m.role=="user"?"var(--ac)":"var(--blue)";const b=document.createElement("b");b.textContent=m.role=="user"?"Vos: ":"Profesor IA: ";d.append(b,document.createTextNode(m.content));c.append(d)});c.scrollTop=c.scrollHeight}
+async function tutor(){const t=$("#tx").value.trim();if(!t)return;HC.push({role:"user",content:t});$("#tx").value="";$("#sd").disabled=true;
+const w={role:"assistant",content:"Pensando…"};HC.push(w);paint();
+try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:HC.slice(0,-1).slice(-8),station:$("#st").value})});
+const j=await r.json();w.content=r.ok?j.text:(j.error||"No se pudo obtener respuesta.")}catch(e){w.content="El profesor virtual no está disponible ahora. Seguí con los módulos o consultá a tu docente."}
+$("#sd").disabled=false;paint()}
+const ST={au:ld("sa_au",{}),co:ld("sa_co",{})};
+const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LV=["Destacado (4 pts)","Logrado (3 pts)","En proceso (2 pts)","Inicial (1 pt)"];
+const R=[["Uso de EPP","Selecciona, verifica el estado, ajusta y utiliza correctamente todos los EPP específicos durante toda la jornada; además, advierte o ayuda a sus compañeros si detecta un uso incorrecto.","Selecciona, ajusta y utiliza correctamente todos los EPP obligatorios durante toda la práctica sin necesidad de recordatorios.","Utiliza los EPP básicos, pero requiere recordatorios puntuales para ajustarlos o colocárselos en tareas auxiliares o de limpieza.","Omite EPP críticos o los usa de manera inadecuada, exponiéndose a riesgos mecánicos, oculares, auditivos o respiratorios."],
+["Señalización y cartelería","Identifica, respeta y propone mejoras en la cartelería (obligación, advertencia, prohibición, salvamento y contra incendios), aplicando con precisión formas y colores IRAM 10005.","Identifica, respeta y ubica correctamente la cartelería del sector según código de colores y formas normalizadas.","Reconoce la cartelería principal del taller, pero duda al diferenciar categorías por color/forma o al señalizar una zona temporal.","Ignora carteles de advertencia/prohibición o no distingue los criterios básicos de señalización preventiva."],
+["Normativa y leyes vigentes","Fundamenta con rigor técnico las medidas del taller vinculando la Ley 19.587, el Dec. 351/79 y las funciones de la ART/SRT con derechos, deberes y prevención de accidentes.","Relaciona correctamente las prácticas del taller con la Ley 19.587, el Dec. 351/79 y el rol de la ART/SRT para justificar resguardos.","Menciona la existencia de legislación en higiene y seguridad, pero le cuesta vincular artículos o responsabilidades concretas con su tarea.","Desconoce el marco legal básico y percibe las normas del taller como meras reglas arbitrarias sin respaldo normativo."],
+["Técnica de las 5S","Aplica las 5 etapas (Seiri, Seiton, Seiso, Seiketsu, Shitsuke) de forma sostenida: mantiene el puesto despejado durante todo el proceso y deja estándares listos para el siguiente turno.","Ejecuta las 5 etapas: clasifica, ordena herramientas, limpia el área de trabajo y respeta el estándar establecido al finalizar.","Clasifica y limpia al cierre de la clase, pero descuida el orden funcional durante la ejecución o la estandarización del puesto.","Deja herramientas dispersas, virutas o residuos sin retirar y mezcla elementos innecesarios en el banco de trabajo."],
+["Factores del ambiente laboral","Evalúa de forma integral riesgos físicos, químicos, ergonómicos y psicosociales (ruido, iluminación, ventilación, posturas, carga térmica) y aplica medidas correctivas inmediatas.","Detecta los principales factores ambientales del sector (ruido, luz, ventilación, posturas) y ajusta su puesto para trabajar con seguridad.","Identifica factores evidentes (como ruido excesivo o poca luz), pero pasa por alto posturas forzadas, ventilación o acumulación de polvo.","No percibe condiciones ambientales adversas ni modifica su postura o entorno frente a fatiga o agentes físicos."]];
+function rubrica(){$("#v").innerHTML=`<h2>Rúbrica de evaluación del taller</h2><p class="mut">Cinco criterios evaluados en la práctica, con cuatro niveles de logro (de 4 a 1 punto). Es la misma base de la autoevaluación y la coevaluación.</p>
+<div class="sc" tabindex="0" aria-label="Tabla de rúbrica, desplazable"><table class="rt"><thead><tr><th scope="col">Criterio / Eje</th>${LV.map(l=>`<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<p class="mut">Puntaje máximo: 20 puntos (5 criterios × 4). Deslizá la tabla hacia los costados si usás el celular.</p>`}
+const AQ=[{k:"epp",t:"Sobre mis EPP",q:"¿Verifiqué el estado de mis EPP antes de empezar y los mantuve bien puestos en todo momento, incluso en tareas cortas?",ch:["Siempre","Casi siempre","A veces","Nunca"],x:"¿Cuál me costó más sostener?"},
+{k:"sen",t:"Sobre la señalización",q:"¿Identifiqué la cartelería de mi sector antes de operar máquinas o herramientas?",ch:["Sí","No"],x:"Nombrá un cartel de tu puesto, su color y qué exige o prohíbe."},
+{k:"ley",t:"Sobre el marco legal",q:"¿Qué deber o derecho establecido en la Ley 19.587 apliqué concretamente hoy en mi banco de trabajo?",ta:1,x:"Explicación breve en dos renglones."},
+{k:"cin",t:"Sobre las 5S",q:"Si otro curso entra ahora al taller, ¿encontraría mi puesto despejado, limpio y con cada herramienta en su lugar estándar?",ch:["Totalmente","Bastante","Poco","Nada"]},
+{k:"amb",t:"Sobre el ambiente de trabajo",q:"¿Qué factor ambiental (ruido, iluminación, ventilación, postura o ritmo de trabajo) influyó más en mi desempeño hoy y qué hice para controlarlo?",ta:1,x:"Escribí tu respuesta."}];
+function chips(st,k,o,v){return `<div class="ch" role="radiogroup">${o.map(c=>`<label><input type="radio" name="${st}_${k}" data-st="${st}" data-k="${k}" value="${esc(c)}" ${v==c?"checked":""}>${c}</label>`).join("")}</div>`}
+function auto(){const A=ST.au;$("#v").innerHTML=`<h2>Autoevaluación metacognitiva</h2><p class="mut">Completala de forma individual en los <b>últimos 10 minutos</b> de la clase. Sé honesto: sirve para que vos mejores, no para ponerte una nota. No escribas tu nombre. Tus respuestas se guardan automáticamente en este dispositivo.</p>
+${AQ.map((a,i)=>`<div class="mod" style="margin-top:12px"><h3>${i+1}. ${a.t}</h3><p style="color:var(--ink);font-size:16px">${a.q}</p>${a.ch?chips("au",a.k,a.ch,A[a.k]):""}${a.ta?`<textarea data-st="au" data-k="${a.k}_x" placeholder="${a.x}" aria-label="${a.t}">${esc(A[a.k+"_x"])}</textarea>`:a.x?`<input type="text" data-st="au" data-k="${a.k}_x" placeholder="${a.x}" value="${esc(A[a.k+"_x"])}" aria-label="${a.x}">`:""}</div>`).join("")}
+<p style="margin-top:14px"><button class="b" onclick="cpt(sumAu())">Copiar mis respuestas</button> <button class="b g" onclick="if(confirm('¿Borrar tus respuestas?')){ST.au={};sv('sa_au',{});auto()}">Borrar</button> <span id="cm" class="mut" aria-live="polite"></span></p>`}
+function sumAu(){return "AUTOEVALUACIÓN · "+S.c+"\n"+AQ.map(a=>`${a.t}: ${ST.au[a.k]||"-"}${ST.au[a.k+"_x"]?" — "+ST.au[a.k+"_x"]:""}`).join("\n")}
+function cpt(t){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{navigator.clipboard.writeText(t)}catch(e){document.execCommand("copy")}a.remove();const c=$("#cm");if(c)c.textContent="Copiado ✓"}
+const CQ=[["EPP en uso","Uso correcto, continuo y ajustado de gafas, calzado, protección auditiva o guantes según la tarea."],["Cartelería visible","Carteles del sector despejados, legibles y respetados durante toda la actividad."],["Criterio normativo","El equipo fundamenta por qué se exige una medida de seguridad según la Ley 19.587 / Dec. 351/79."],["Estándar 5S","Herramientas ordenadas, sin sobrantes innecesarios sobre el banco y superficie limpia (Seiri–Shitsuke)."],["Condiciones ambientales","Iluminación adecuada, pasillos libres/ventilados y posturas seguras de trabajo."]];
+const CL=["4 - Excelente","3 - Logrado","2 - En proceso","1 - Inicial"];
+function coev(){const C=ST.co,m=C.mesa||"A";$("#v").innerHTML=`<h2>Coevaluación: auditoría cruzada entre mesas</h2><p class="mut">Al cierre de la práctica, la Mesa A audita a la Mesa B (y viceversa) con una escala de 4 niveles. Hagan observaciones constructivas sobre el equipo y el puesto, <b>sin nombrar a compañeros</b>.</p>
+<label>Mesa que audita: <select data-st="co" data-k="mesa" style="max-width:120px" onchange="coev()"><option value="A" ${m=="A"?"selected":""}>Mesa A</option><option value="B" ${m=="B"?"selected":""}>Mesa B</option></select></label> <b>→ audita a Mesa ${m=="A"?"B":"A"}</b>
+${CQ.map((c,i)=>`<div class="mod" style="margin-top:12px"><h3>${i+1}. ${c[0]}</h3><p style="color:var(--ink)">${c[1]}</p>${chips("co","p"+i,CL,C["p"+i])}<textarea data-st="co" data-k="o${i}" placeholder="Observación constructiva para el equipo" aria-label="Observación ${c[0]}">${esc(C["o"+i])}</textarea></div>`).join("")}
+<div id="tot" style="margin-top:14px" aria-live="polite"></div><p><button class="b" onclick="cpt(sumCo())">Copiar auditoría</button> <button class="b g" onclick="if(confirm('¿Empezar una auditoría nueva?')){ST.co={};sv('sa_co',{});coev()}">Nueva auditoría</button> <span id="cm" class="mut" aria-live="polite"></span></p>`;tot()}
+function pts(){const C=ST.co;let n=0,t=0;CQ.forEach((c,i)=>{const v=parseInt(C["p"+i]);if(v){n++;t+=v}});return [n,t]}
+function tot(){const [n,t]=pts(),p=pc(t,20),e=$("#tot");if(e)e.innerHTML=`<h3>Resultado: ${t} de 20 puntos · ${p} %</h3>${bar(p)}<span class="mut">${n} de 5 puntos de inspección evaluados</span>`}
+function sumCo(){const C=ST.co,[n,t]=pts();return `COEVALUACIÓN · Mesa ${C.mesa||"A"} audita a Mesa ${(C.mesa||"A")=="A"?"B":"A"} · ${S.c}\n`+CQ.map((c,i)=>`${c[0]}: ${C["p"+i]||"-"}${C["o"+i]?" — "+C["o"+i]:""}`).join("\n")+`\nTotal: ${t}/20`}
+$("#v").addEventListener("input",e=>{const t=e.target,st=t.dataset&&t.dataset.st;if(!st||(t.type=="radio"&&!t.checked))return;ST[st][t.dataset.k]=t.value;sv("sa_"+st,ST[st]);if(st=="co")tot()});
+
+render();
+</script></body></html>
