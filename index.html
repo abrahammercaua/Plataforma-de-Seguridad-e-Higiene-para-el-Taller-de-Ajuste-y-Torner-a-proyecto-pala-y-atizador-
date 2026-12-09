@@ -97,7 +97,7 @@ function inicio(){const done=M.filter(m=>mp(m.id)>=80).length;
 $("#v").innerHTML=`<h2>Tu código anónimo: <span class="code">${S.c}</span></h2>
 <p class="mut">No pedimos tu nombre. Tu docente verá sólo este código. Elegí tu curso:</p>
 <select id="cu" style="max-width:160px" onchange="S.g=this.value;sv(K,S)"><option>2.º A</option><option>2.º B</option></select>
-<p>Estudiá el apunte de Tecnología 8 (págs. 124–131) y resolvé cada módulo. Con 80 % o más en los seis módulos quedás <b>habilitado para el taller</b>.</p>
+<p>Estudiá el apunte de Tecnología 8 (págs. 124–131) y resolvé cada módulo. Con 70 % o más en los seis módulos quedás <b>habilitado para el taller</b>.</p>
 <p><span class="tag" style="color:var(${done==6?"--ok":"--mid"})">${done} de 6 módulos aprobados</span></p>
 <div class="grid">${M.map((m,i)=>{const p=mp(m.id);return `<div class="mod"><h3>${m.t}</h3><p>${m.d}</p>${p===null?'<span class="mut">Sin intentar</span>':bar(p)+`<span class="mut">Último intento: ${p} %</span>`}<button class="b" onclick="start(${i})">${p===null?"Empezar":"Reintentar"}</button></div>`}).join("")}</div>`;$("#cu").value=S.g}
 let Q;function start(i){Q={m:i,i:0,r:[],ans:null,sel:new Set()};cur=1;render()}
